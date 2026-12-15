@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Picture Detective — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hud">
+  <div class="brand">🔎 Twin Picture Detective</div>
+  <div class="hud-stat" id="level-label">Scene 1 · Harbor Dawn</div>
+  <div class="hud-stat counter-found" id="found-counter">Found 0</div>
+  <div class="hud-stat counter-remaining" id="remaining-counter">Remaining 7</div>
+  <div class="hud-stat" id="timer-label">⏱ 0:00</div>
+  <div class="hud-stat" id="mistake-label">Mistakes ♥♥♥</div>
+  <div class="hud-stat" id="hint-label">Hints 💡💡💡</div>
+  <div class="hud-stat" id="score-label">Score 0</div>
+</header>
+<div id="progress-wrap"><div id="progress-bar"></div><span id="progress-text">0 / 7 differences found</span></div>
+<nav id="level-select" aria-label="Scene select"></nav>
+<main id="picture-pair">
+  <figure>
+    <figcaption>◀ ORIGINAL PICTURE</figcaption>
+    <canvas id="picture-left" width="560" height="420"></canvas>
+  </figure>
+  <div id="vs-badge">≠<br><small>spot<br>them!</small></div>
+  <figure>
+    <figcaption>CHANGED PICTURE ▶</figcaption>
+    <canvas id="picture-right" width="560" height="420"></canvas>
+  </figure>
+</main>
+<div id="controls">
+  <button id="hint-button">💡 Hint (H)</button>
+  <button id="restart-button">↻ Restart scene (R)</button>
+  <button id="next-button">Next scene ▶ (N)</button>
+  <span id="message-label">Click a difference on EITHER picture to ring it on both.</span>
+</div>
+<footer>Mouse: click either picture &nbsp;·&nbsp; Keyboard: arrow keys move the magnifier, Enter marks, H hint, R restart, N next, 1–4 scenes &nbsp;·&nbsp; 3 mistakes ends the scene — find every difference!</footer>
+
+<div id="title-screen" class="overlay">
+  <div class="card">
+    <h1>🔎 Twin Picture<br>Detective</h1>
+    <p class="tagline">Two near-identical pictures. A handful of sneaky changes.<br>Ring every difference before your 3 mistakes run out!</p>
+    <div class="how">
+      <div>🖱️ <b>Click either picture</b> — a correct spot rings the difference on <b>both</b> pictures.</div>
+      <div>🔢 Watch the <b>Found / Remaining counter</b> — several differences hide in every scene.</div>
+      <div>💡 Stuck? Spend a <b>hint</b>. Wrong clicks cost a heart ♥.</div>
+      <div>⌨️ Arrow keys + Enter play without a mouse.</div>
+    </div>
+    <div id="title-scenes"></div>
+    <button id="start-button">▶ Start detecting</button>
+  </div>
+</div>
+
+<div id="win-screen" class="overlay hidden">
+  <div class="card">
+    <h1 id="win-title">🎉 Scene solved!</h1>
+    <p id="win-stats"></p>
+    <div class="win-buttons">
+      <button id="win-restart">↻ Play again</button>
+      <button id="win-next">Next scene ▶</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main-difference-game.js"></script>
+</body>
+</html>
